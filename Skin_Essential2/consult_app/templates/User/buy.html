@@ -1,0 +1,64 @@
+{% extends "user/header.html" %}
+{% block content %}
+{% load static %}
+
+<!-- Section Title with Icon -->
+<div class="section-title text-center mb-5 mt-2 bg-dark p-5 rounded-3 shadow-lg">
+    <h1 class="display-4 fw-bold text-primary">Request Skin Care Products</h1>
+    <p class="lead text-light">Submit your request for skin care products, and our admin will confirm the availability.</p>
+</div>
+
+<!-- Success/Error Message -->
+<div class="col-5 m-auto">
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+        <h6 class="alert alert-success p-3 text-center rounded-3">{{ message }}</h6>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const container = document.getElementById('messages-container');
+            if (container) {
+                container.style.display = 'none';
+            }
+        }, 3500); 
+    </script>
+    {% endif %}
+</div>
+
+<!-- Form Container -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        
+        <!-- Left side: Informational Panel -->
+        <div class="col-md-4">
+            <div class="card p-4 bg-light shadow-lg rounded-3">
+                <h3 class="fw-bold text-dark mb-4">How it Works</h3>
+                <p class="text-muted">1. Enter the name(s) of the skin care product(s) you need in the form below.</p>
+                <p class="text-muted">2. We will check availability with our admin.</p>
+                <p class="text-muted">3. You’ll be notified once we have confirmation on your request.</p>
+            </div>
+        </div>
+
+        <!-- Right side: Form -->
+        <div class="col-md-6">
+            <form action="{% url 'buy_medicines' %}" method="POST" class="shadow-lg p-4 rounded-3 bg-light">
+                {% csrf_token %}
+                
+                <!-- Input Field -->
+                <div class="mb-4">
+                    <label for="medicines" class="form-label fs-5 fw-bold text-dark">Enter Skin Care Products (Separate with commas)</label>
+                    <input type="text" name="medicines" id="medicines" class="form-control form-control-lg p-3" placeholder="Enter the names of skin care products" required>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-4 py-2">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,85 @@
+{% extends "user/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+
+                    <h4 class="text-center text-success mb-3">
+                        <i class="fas fa-hand-holding-heart"></i> Skin Donation Consent
+                    </h4>
+
+                    {% if already_donated %}
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-check-circle"></i>
+                            You have already submitted your skin donation consent. Thank you!
+                        </div>
+                    {% else %}
+                        <p class="text-muted small text-center mb-4">
+                            Your skin donation can help heal burn victims and save lives.
+                        </p>
+
+                        <form id="donationForm" method="post" action="{% url 'skin_donation' %}">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold">Full Name</label>
+                                <input type="text" class="form-control form-control-sm" id="name" name="name"
+                                       value="{{ user.Name }}" required readonly>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="address" class="form-label fw-semibold">Address</label>
+                                <textarea class="form-control form-control-sm" id="address" name="address" rows="2"
+                                          required readonly>{{ user.Address }}</textarea>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="consentCheckbox">
+                                <label class="form-check-label small" for="consentCheckbox">
+                                    I agree to donate my skin for future medical purposes.
+                                </label>
+                            </div>
+
+                            <input type="hidden" name="status" value="Donated">
+
+                            <button type="submit" class="btn btn-success btn-sm w-100" id="submitButton" disabled>
+                                <i class="fas fa-check-circle"></i> Submit Pledge
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: Django success/error messages -->
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Enable submit only if checkbox is checked -->
+<script>
+    const consentCheckbox = document.getElementById('consentCheckbox');
+    const submitButton = document.getElementById('submitButton');
+
+    if (consentCheckbox && submitButton) {
+        consentCheckbox.addEventListener('change', function () {
+            submitButton.disabled = !this.checked;
+        });
+    }
+</script>
+
+{% endblock content %}

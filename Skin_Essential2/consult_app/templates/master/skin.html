@@ -1,0 +1,58 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+
+  <!-- Page Header -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">Skin Donation Volunteers</h2>
+    <p class="text-muted">List of users who have agreed to donate skin</p>
+  </div>
+
+ <!-- Data Card -->
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+
+    {% if data %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Contact Details</th>
+              <th>Address</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ i.user.Name }}</td>
+              <td>
+                <div><strong>Phone:</strong> {{ i.user.phone_number }}</div>
+                <div><strong>Email:</strong> {{ i.user.Email }}</div>
+              </td>
+              <td>{{ i.user.Address }}</td>
+              <td>
+                <span class="badge bg-success">Agreed</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-warning text-center mb-0" role="alert">
+        No users have agreed to donate skin yet.
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+
+</div>
+{% endblock %}

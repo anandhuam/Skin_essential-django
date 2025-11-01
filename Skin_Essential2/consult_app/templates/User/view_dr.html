@@ -1,0 +1,100 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Section Title -->
+<div class="section-title text-center mb-5 mt-2 p-5 rounded-3">
+    <h1 class="display-4 fw-bold "  style="color: #f49907;">Find Your Skin Care Expert</h1>
+    <p class="lead text-muted">Search for certified dermatologists and book a consultation today</p>
+</div>
+
+<!-- Message Container -->
+<div class="col-5 m-auto">
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-success p-2 mb-2">{{ message }}</div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const container = document.getElementById('messages-container');
+            if (container) {
+                container.style.display = 'none';
+            }
+        }, 2000); 
+    </script>
+    {% endif %}
+</div>
+
+<!-- Search Bar -->
+<div class="mb-5 text-center">
+    <form method="GET" action="{% url 'view_dr' %}" class="d-flex justify-content-center align-items-center">
+        <div class="input-group w-75 shadow-lg rounded-pill overflow-hidden">
+            <input type="text" name="search" class="form-control border-0 p-3 rounded-start" placeholder="Search by dermatologist name or specialty..." value="{{ request.GET.search }}" style="box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+            <button type="submit" class="btn btn-primary rounded-end p-3" style="border-radius: 0 30px 30px 0; background: linear-gradient(45deg, #ff6f61, #ff8c00);">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Available Dermatologists -->
+<h2 class="text-center mb-4 text-uppercase fw-bold">Meet Our Expert Dermatologists</h2>
+
+<!-- Check if no doctors are found -->
+{% if not dr %}
+    <div class="alert alert-warning text-center" role="alert">
+        <strong>No dermatologists found for your search criteria. Please try again with a different name or specialty.</strong>
+    </div>
+{% else %}
+    <!-- Dermatologists List -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for i in dr %}
+        <div class="col">
+            <div class="card shadow-lg border-0 rounded-3 bg-white transition-all duration-300 ease-in-out transform hover:scale-105">
+                <div class="card-body p-4">
+                    <!-- Dermatologist Name -->
+                    <h4 class="card-title text-uppercase fw-bold text-dark mb-3">{{ i.Name }}</h4>
+                    
+                    <!-- Specialty -->
+                    <p class="card-text text-muted">
+                        <strong class="text-primary" style="font-size: 1.1rem;">Specialty: </strong> 
+                        <span class="fw-bold" style="font-size: 1.1rem; color: #ff6f61;">{{ i.specialty_name }}</span>
+                    </p>
+            
+                    <!-- Email -->
+                    <p class="card-text text-muted">
+                        <i class="fas fa-envelope text-primary"></i> {{ i.Email }}
+                    </p>
+
+                    <!-- Availability Status -->
+                    <p class="card-text text-muted">
+                        <i class="fas fa-clock text-primary"></i> 
+                        {% if i.status == 'Available' %}
+                            <span class="badge bg-success text-white">Available for Consultation</span>
+                        {% else %}
+                            <span class="badge bg-danger text-white">Not Available</span>
+                        {% endif %}
+                    </p>
+
+                    <!-- Availability Message or Book Appointment Button -->
+                    {% if i.status == 'Available' %}
+                    <div class="text-center mt-4">
+                        <a href="{% url 'consult_withdr' %}?d_id={{i.d_id}}" class="btn btn-primary shadow-sm rounded-pill transition-all duration-200 ease-in-out hover:bg-dark hover:shadow-lg">
+                            <i class="fas fa-calendar-check"></i> Book Consultation
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-danger text-center mt-4" role="alert">
+                        <strong>Doctor is currently unavailable</strong>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock content %}

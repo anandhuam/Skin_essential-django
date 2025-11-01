@@ -1,0 +1,121 @@
+{% extends "user/header.html" %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-sm-2"></div>
+
+        <div class="col-sm-8">
+            <div class="text-center py-5 mb-5 bg-light rounded shadow-sm">
+                <h3 class="font-weight-bold text-primary mb-4">User Queries</h3>
+                
+                <!-- Prescription-like Table Layout -->
+                <div class="table-responsive-sm">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-light">
+                            <tr class="text-center">
+                                <th>#</th>
+                                <th>Doctor</th>
+                                <th>Health Problem</th>
+                                <th>Reply</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr class="{% cycle 'table-light' 'table-secondary' %}">
+                                <td class="text-center">{{ forloop.counter }}</td>
+                                <td>{{ i.doctor.Name }}</td>
+                                <td>
+                                    <b>{{ i.problem }}</b>
+                                    <br><small class="text-muted">{{ i.date|date:"F j, Y" }}</small>
+                                </td>
+                                <td>
+                                    {% if i.reply %}
+                                    <div class="prescription-reply">
+                                        <p class="font-italic"><b>Reply from Doctor:</b> {{ i.reply }}</p>
+                                        <p class="font-weight-bold"><strong>Medicines:</strong></p>
+                                        <p class="medicine-list">{{ i.medicines }}</p>
+                                    </div>
+                                    {% else %}
+                                    <p class="text-muted">No reply yet</p>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">No feedback available.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-2"></div>
+    </div>
+</div>
+
+<!-- Custom Styles for Prescription Design -->
+<style>
+    .prescription-reply {
+        border: 2px dashed #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        background-color: #f9f9f9;
+    }
+
+    .prescription-reply p {
+        font-size: 1.1em;
+        margin: 5px 0;
+    }
+
+    .medicine-list {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 1.1em;
+        color: #2e2e2e;
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid #ddd;
+        padding: 10px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .table th {
+        background-color: #007bff;
+        color: white;
+        text-align: center;
+    }
+
+    .table td {
+        text-align: center;
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+        background-color: #f9f9f9;
+    }
+
+    .table-striped tbody tr:nth-child(even) {
+        background-color: #e9ecef;
+    }
+
+    .table-responsive-sm {
+        overflow-x: auto;
+    }
+
+    .font-italic {
+        font-style: italic;
+    }
+
+    .font-weight-bold {
+        font-weight: bold;
+    }
+</style>
+
+{% endblock content %}
